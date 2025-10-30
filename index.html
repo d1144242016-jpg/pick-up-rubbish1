@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <title>SDGs 不塑永續-淨灘</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') no-repeat center center fixed;
+      background-size: cover;
+      height: 100vh;
+      overflow: hidden;
+    }
+    header {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.7);
+    }
+    header h1 {
+      font-size: 28px;
+      font-weight: bold;
+      margin: 0;
+    }
+    #score {
+      font-size: 20px;
+      font-weight: bold;
+    }
+    #gameArea {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    .trash {
+      position: absolute;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SDGs 不塑永續-淨灘</h1>
+    <div id="score">分數: 0</div>
+  </header>
+
+  <div id="gameArea"></div>
+
+  <script>
+    const trashTypes = [
+      {src: 'https://img.icons8.com/color/48/000000/plastic-bottle.png', points: 10},
+      {src: 'https://img.icons8.com/color/48/000000/takeout-box.png', points: 15},
+      {src: 'https://img.icons8.com/color/48/000000/plastic-bag.png', points: 8},
+      {src: 'https://img.icons8.com/color/48/000000/styrofoam.png', points: 12},
+      {src: 'https://img.icons8.com/color/48/000000/drink.png', points: 5},
+      {src: 'https://img.icons8.com/color/48/000000/garbage.png', points: 7}
+    ];
+
+    const gameArea = document.getElementById('gameArea');
+    const scoreDisplay = document.getElementById('score');
+    let score = 0;
+    const totalTrash = 50;
+    let pickedTrash = 0;
+
+    function getRandomPosition() {
+      const x = Math.random() * (window.innerWidth - 50);
+      const y = Math.random() * (window.innerHeight / 2) + window.innerHeight / 2; // 下半部
+      return {x, y};
+    }
+
+    function createTrash() {
+      for (let i = 0; i < totalTrash; i++) {
+        const type = trashTypes[Math.floor(Math.random() * trashTypes.length)];
+        const pos = getRandomPosition();
+        const rotation = Math.random() * 360;
+
+        const img = document.createElement('img');
+        img.src = type.src;
+        img.className = 'trash';
+        img.style.left = `${pos.x}px`;
+        img.style.top = `${pos.y}px`;
+        img.style.transform = `rotate(${rotation}deg)`;
+        img.dataset.points = type.points;
+
+        img.addEventListener('click', () => {
+          score += parseInt(img.dataset.points);
+          scoreDisplay.textContent = `分數: ${score}`;
+          img.remove();
+          pickedTrash++;
+          if (pickedTrash === totalTrash) {
+            setTimeout(() => {
+              alert('任務成功！前往下一關');
+              // 可加入跳轉下一關的程式碼
+            }, 100);
+          }
+        });
+
+        gameArea.appendChild(img);
+      }
+    }
+
+    createTrash();
+  </script>
+</body>
+</html>
